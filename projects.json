@@ -262,6 +262,72 @@
   "page_url": "progetti/dimaprint.html",
   "url": "progetti/dimaprint.html",
   "project_url": ""
-}
+},
+  {
+    "slug": "rreditor",
+    "title": "RReditor",
+    "category": "App",
+    "short_description": "Editor per i programmi RD4 dei robot RRRobotica, con autocompletamento, verifica del codice, tastierino e simulatore 3D integrati.",
+    "description": "Ambiente di sviluppo in stile RobotStudio per scrivere, controllare e provare i programmi .rds: editor con evidenziazione e autocompletamento, gestione delle sezioni dati, tastierino RRR su schermo e simulazione del robot in 3D.",
+    "icon": "RR",
+    "status": "In sviluppo",
+    "level": "Avanzato",
+    "technologies": [
+      "Flutter",
+      "Dart",
+      "RD4",
+      "Linux",
+      "Docker",
+      "Windows"
+    ],
+    "files": [
+      "Installer Windows",
+      "File .rds",
+      "Aggiornamenti automatici",
+      "Container simulatore"
+    ],
+    "features": [
+      "Editor per programmi .rds con evidenziazione della sintassi RD4",
+      "Autocompletamento di istruzioni, procedure e posizioni con nome",
+      "Interfaccia a ribbon in stile RobotStudio",
+      "Browser del programma: task, procedure, sezioni dati e posizioni",
+      "Gestione delle sezioni r^, p^, m^, v^ e q^",
+      "Controllo delle variabili v^ con avvisi sui nomi mancanti",
+      "Verifica di Start/End, etichette, salti e procedure",
+      "Apertura diretta dei file .rds da Esplora risorse",
+      "Tastierino RRR simulato con display, tasti F e JOG",
+      "Simulatore con software rd4 e config.ini di simulazione",
+      "Vista 3D del robot che segue le posizioni del programma",
+      "Simulatore distribuibile ai colleghi tramite Docker",
+      "Aggiornamenti automatici tramite update.json"
+    ],
+    "links": [],
+    "featured": true,
+    "published": true,
+    "order": 5,
+    "date": "2026-12-21",
+    "image_url": "assets/projects/rreditor/copertina.png",
+    "gallery": [
+      {
+        "image": "assets/projects/rreditor/editor.png",
+        "caption": "Editor con ribbon, browser del programma, autocompletamento e verifica"
+      },
+      {
+        "image": "assets/projects/rreditor/variabili.png",
+        "caption": "Sezione variabili v^ con controllo dei nomi mancanti"
+      },
+      {
+        "image": "assets/projects/rreditor/simulatore.png",
+        "caption": "Simulazione: codice, vista 3D del robot e tastierino affiancati"
+      },
+      {
+        "image": "assets/projects/rreditor/tastierino.png",
+        "caption": "Tastierino RRR simulato"
+      }
+    ],
+    "page_url": "progetti/rreditor.html",
+    "url": "progetti/rreditor.html",
+    "project_url": ""
+  }
 
 ]
