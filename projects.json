@@ -301,7 +301,12 @@
       "Simulatore distribuibile ai colleghi tramite Docker",
       "Aggiornamenti automatici tramite update.json"
     ],
-    "links": [],
+    "links": [
+    {
+      "label": "Scarica installer Windows v1.0.0.0",
+      "url": "https://github.com/ManninoMaker/imagecraft/releases/download/app/RReditor_Setup_1.0.0.0.zip",
+      "style": "primary"
+    }],
     "featured": true,
     "published": true,
     "order": 5,
