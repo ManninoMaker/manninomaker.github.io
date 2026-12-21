@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#061009">
+  <title>RReditor — Mannino Maker</title>
+  <meta name="description" content="Editor per i programmi RD4 dei robot RRRobotica, con autocompletamento, verifica del codice, riordino di procedure ed etichette e aggiornamenti automatici.">
+  <link rel="icon" href="../logo_mannino_maker.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<!--
+  La pagina legge normalmente i dati da ../projects.json tramite project.js.
+  Questo blocco resta come copia di sicurezza se il catalogo non è disponibile.
+-->
+<script id="mm-project-data" type="application/json">
+{
+  "slug": "rreditor",
+  "title": "RReditor",
+  "category": "App",
+  "short_description": "Editor per i programmi RD4 dei robot RRRobotica, con autocompletamento, verifica del codice, riordino di procedure ed etichette e aggiornamenti automatici.",
+  "description": "Ambiente di sviluppo in stile RobotStudio per scrivere e controllare i programmi .rds: editor con evidenziazione e autocompletamento, browser del programma, verifica con errori e avvisi separati, sezioni dati e aggiornamenti in rete.",
+  "icon": "RR",
+  "status": "In sviluppo",
+  "level": "Avanzato",
+  "technologies": [
+    "Flutter",
+    "Dart",
+    "RD4",
+    "Windows"
+  ],
+  "files": [
+    "Installer Windows",
+    "File .rds",
+    "Aggiornamenti automatici"
+  ],
+  "features": [
+    "Editor per programmi .rds con evidenziazione della sintassi RD4",
+    "Autocompletamento di istruzioni, procedure e posizioni con nome (disattivabile)",
+    "Interfaccia a ribbon in stile RobotStudio, con tema scuro e chiaro",
+    "Browser del programma: task, procedure ed etichette con il contatore degli usi",
+    "Ricerca e ordinamento nel browser e nei pannelli di Output",
+    "Gestione delle sezioni r^, p^, m^, v^ e q^",
+    "Verifica F7: Start/End, etichette, salti, procedure chiamate e loop senza pause",
+    "Controllo dei Salta che escono da una procedura",
+    "Controllo delle variabili v^ con avvisi sui nomi mancanti, con registri esclusi configurabili",
+    "Pannello Problemi con errori e avvisi separati",
+    "Riordino di procedure, etichette e Salta con un solo pulsante",
+    "Confronto con un altro file o con la versione salvata",
+    "Guida con ricerca nel manuale",
+    "Apertura diretta dei file .rds da Esplora risorse",
+    "Aggiornamenti automatici tramite update.json"
+  ],
+  "links": [],
+  "featured": true,
+  "published": true,
+  "order": 5,
+  "date": "2026-12-21",
+  "image_url": "assets/projects/rreditor/copertina.png",
+  "gallery": [
+    {
+      "image": "assets/projects/rreditor/editor.png",
+      "caption": "Editor con ribbon, browser del programma, autocompletamento e pannello Problemi"
+    },
+    {
+      "image": "assets/projects/rreditor/variabili.png",
+      "caption": "Sezione v^ con i pallini verde/rosso e l'avviso sul nome mancante"
+    },
+    {
+      "image": "assets/projects/rreditor/problemi.png",
+      "caption": "Verifica F7: errori e avvisi separati, con il riferimento alla riga"
+    },
+    {
+      "image": "assets/projects/rreditor/strumenti.png",
+      "caption": "Riordino di procedure ed etichette, impostazioni e aggiornamento automatico"
+    }
+  ],
+  "page_url": "progetti/rreditor.html",
+  "url": "progetti/rreditor.html",
+  "project_url": ""
+}
+</script>
+
+<main class="container project-page">
+  <nav class="project-nav" aria-label="Navigazione">
+    <a class="brand-link" href="../index.html">
+      <img src="../logo_mannino_maker.png" alt="Logo Mannino Maker">
+      <span>
+        <strong>Mannino Maker</strong>
+        <small>Torna al portfolio</small>
+      </span>
+    </a>
+    <a class="button" href="../index.html#progetti">← Tutti i progetti</a>
+  </nav>
+
+  <header class="project-detail-hero">
+    <div class="project-detail-copy">
+      <div id="projectEyebrow" class="eyebrow"></div>
+      <h1 id="projectTitle"></h1>
+      <p id="projectDescription"></p>
+      <div id="projectTechnologies" class="chips project-hero-chips"></div>
+    </div>
+    <div id="projectVisual" class="project-detail-visual"></div>
+  </header>
+
+  <section class="project-meta-grid">
+    <article><small>Categoria</small><strong id="projectCategory">—</strong></article>
+    <article><small>Stato</small><strong id="projectStatus">—</strong></article>
+    <article><small>Livello</small><strong id="projectLevel">—</strong></article>
+    <article><small>Aggiornato</small><strong id="projectDate">—</strong></article>
+  </section>
+
+  <div class="project-detail-grid">
+    <article class="project-content prose">
+      <h2>Panoramica</h2>
+      <p>
+        RReditor è l’ambiente di sviluppo per i programmi dei robot RRRobotica
+        scritti in linguaggio RD4. Permette di aprire, scrivere e controllare i
+        file <code>.rds</code> su PC con un’interfaccia moderna, ispirata a
+        RobotStudio, invece di lavorare con un semplice editor di testo.
+      </p>
+      <p>
+        Nasce come evoluzione del vecchio editor Qt: mantiene tutte le sue
+        funzioni, autocompletamento compreso, e aggiunge la verifica del codice,
+        il riordino di procedure ed etichette e gli aggiornamenti in rete.
+      </p>
+
+      <h2>Problema risolto</h2>
+      <p>
+        Un programma RD4 contiene più task in parallelo, procedure, etichette,
+        variabili e sezioni dati (<code>r^</code>, <code>p^</code>,
+        <code>m^</code>, <code>v^</code>, <code>q^</code>). Un salto verso
+        un’etichetta inesistente, una procedura mancante o una variabile senza
+        nome si scoprono di solito solo sul robot, fermando l’isola.
+      </p>
+      <p>
+        RReditor mostra la struttura del programma e segnala questi problemi
+        mentre si scrive, così il file arriva al robot già controllato.
+      </p>
+
+      <h2>Editor in stile RobotStudio</h2>
+      <p>
+        I comandi sono raccolti in un ribbon con le schede Home, Programma e
+        Visualizza, diviso per gruppi: file, modifica, ricerca, task, controllo,
+        navigazione e confronto. A sinistra il browser del programma elenca
+        task, sezioni dati, procedure ed etichette, con il numero di volte in
+        cui ognuna è usata; un clic porta direttamente al punto del codice.
+        Browser e pannelli di Output hanno ricerca e ordinamento.
+      </p>
+
+      <h2>Autocompletamento</h2>
+      <p>
+        Durante la scrittura l’editor propone le istruzioni RD4
+        (<code>VaiAPosJoint</code>, <code>OffsetCJ</code>, <code>AttesaCond</code>,
+        <code>Def.Proc</code>…), le procedure definite nel task e le posizioni
+        con nome già presenti nella sezione <code>q^</code>. La sintassi è
+        evidenziata per distinguere istruzioni, variabili, stringhe, numeri e
+        commenti.
+      </p>
+
+      <h2>Verifica del programma</h2>
+      <p>
+        Con il pulsante <strong>Verifica</strong> (F7) RReditor controlla
+        <code>Start</code>/<code>End</code> di ogni task, etichette e salti,
+        procedure chiamate e definite, loop senza pause (che porterebbero la CPU
+        del controllo al massimo) e <code>Salta</code> che escono da una
+        procedura. Errori e avvisi sono separati nel pannello Problemi, con il
+        riferimento alla riga da correggere.
+      </p>
+
+      <h2>Variabili e sezioni dati</h2>
+      <p>
+        La sezione <code>v^</code> si modifica come testo e, dopo la verifica,
+        ogni riga ha un pallino: verde se la variabile è libera, rosso se è usata
+        nel programma. Se una variabile usata nel codice manca o ha il nome
+        vuoto, l’editor lo segnala con un avviso. I registri di ingresso e uscita
+        (di default V 1–48 e V 101–164) si possono escludere dalle impostazioni,
+        dove si possono anche disattivare gli avvisi.
+      </p>
+
+      <h2>Riordino e strumenti</h2>
+      <p>
+        Il pulsante <strong>Riordina</strong> mette le procedure in ordine di
+        numero e rinumera le etichette di ogni procedura aggiornando
+        insieme i relativi <code>Salta</code>. Si può confrontare il programma
+        con un altro file o con la versione salvata, cercare nel manuale dalla
+        Guida e associare i file <code>.rds</code> a RReditor dalle impostazioni.
+      </p>
+
+      <h2>Flusso di utilizzo</h2>
+      <ol>
+        <li>Si apre il file <code>.rds</code> con un doppio clic da Esplora risorse.</li>
+        <li>Si modifica il programma con l’aiuto dell’autocompletamento.</li>
+        <li>Si avvia la verifica e si correggono errori e avvisi.</li>
+        <li>Se serve, si riordinano procedure ed etichette.</li>
+        <li>Si salva il file e lo si carica sul robot.</li>
+      </ol>
+
+      <h2>Aggiornamenti</h2>
+      <p>
+        RReditor controlla all’avvio se è disponibile una nuova versione e, se la
+        trova, propone di aggiornare, di rimandare o di non essere più avvisato;
+        l’installer viene scaricato da questo sito. Il pulsante
+        <strong>Aggiornamenti</strong> permette di cercarli a mano. La prima
+        versione pubblicata è la <strong>1.0.0.0</strong>.
+      </p>
+
+      <h2>Destinatari</h2>
+      <p>
+        RReditor è pensato per programmatori, tecnici e manutentori che lavorano
+        sui robot RRRobotica e vogliono scrivere e provare i programmi RD4 dal
+        proprio PC.
+      </p>
+    </article>
+
+    <aside class="project-sidebar">
+      <section id="featuresPanel" class="detail-panel">
+        <h2>Funzioni principali</h2>
+        <ul id="projectFeatures"></ul>
+      </section>
+
+      <section id="filesPanel" class="detail-panel">
+        <h2>File e formati</h2>
+        <div id="projectFiles" class="modal-tags"></div>
+      </section>
+
+      <section id="linksPanel" class="detail-panel project-links">
+        <h2>Download</h2>
+        <div id="projectLinks"></div>
+      </section>
+    </aside>
+  </div>
+
+  <section id="gallerySection" class="project-gallery-section hidden">
+    <div class="section-title">
+      <div>
+        <h2>Galleria</h2>
+        <p>Schermate e immagini del progetto.</p>
+      </div>
+    </div>
+    <div id="projectGallery" class="project-gallery"></div>
+  </section>
+
+  <section class="contact project-contact">
+    <div>
+      <div class="eyebrow">Informazioni sul progetto</div>
+      <h2>Contattami</h2>
+      <p>
+        Scrivimi per informazioni, segnalazioni o proposte relative a RReditor.
+      </p>
+    </div>
+    <div class="contact-actions">
+      <a id="projectMail" class="button primary">Invia un’email ✉</a>
+      <a class="button" href="../index.html">Torna al portfolio</a>
+    </div>
+  </section>
+
+  <footer class="footer">Mannino Maker · Portfolio personale</footer>
+</main>
+
+<script src="../project.js"></script>
+</body>
+</html>
