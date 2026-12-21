@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#061009">
+  <title>RReditor — Mannino Maker</title>
+  <meta name="description" content="Editor per i programmi RD4 dei robot RRRobotica, con autocompletamento, verifica del codice, tastierino e simulatore 3D integrati.">
+  <link rel="icon" href="../logo_mannino_maker.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<!--
+  La pagina legge normalmente i dati da ../projects.json tramite project.js.
+  Questo blocco resta come copia di sicurezza se il catalogo non è disponibile.
+-->
+<script id="mm-project-data" type="application/json">
+{
+  "slug": "rreditor",
+  "title": "RReditor",
+  "category": "App",
+  "short_description": "Editor per i programmi RD4 dei robot RRRobotica, con autocompletamento, verifica del codice, tastierino e simulatore 3D integrati.",
+  "description": "Ambiente di sviluppo in stile RobotStudio per scrivere, controllare e provare i programmi .rds: editor con evidenziazione e autocompletamento, gestione delle sezioni dati, tastierino RRR su schermo e simulazione del robot in 3D.",
+  "icon": "RR",
+  "status": "In sviluppo",
+  "level": "Avanzato",
+  "technologies": [
+    "Flutter",
+    "Dart",
+    "RD4",
+    "Linux",
+    "Docker",
+    "Windows"
+  ],
+  "files": [
+    "Installer Windows",
+    "File .rds",
+    "Aggiornamenti automatici",
+    "Container simulatore"
+  ],
+  "features": [
+    "Editor per programmi .rds con evidenziazione della sintassi RD4",
+    "Autocompletamento di istruzioni, procedure e posizioni con nome",
+    "Interfaccia a ribbon in stile RobotStudio",
+    "Browser del programma: task, procedure, sezioni dati e posizioni",
+    "Gestione delle sezioni r^, p^, m^, v^ e q^",
+    "Controllo delle variabili v^ con avvisi sui nomi mancanti",
+    "Verifica di Start/End, etichette, salti e procedure",
+    "Apertura diretta dei file .rds da Esplora risorse",
+    "Tastierino RRR simulato con display, tasti F e JOG",
+    "Simulatore con software rd4 e config.ini di simulazione",
+    "Vista 3D del robot che segue le posizioni del programma",
+    "Simulatore distribuibile ai colleghi tramite Docker",
+    "Aggiornamenti automatici tramite update.json"
+  ],
+  "links": [],
+  "featured": true,
+  "published": true,
+  "order": 5,
+  "date": "2026-12-21",
+  "image_url": "assets/projects/rreditor/copertina.png",
+  "gallery": [
+    {
+      "image": "assets/projects/rreditor/editor.png",
+      "caption": "Editor con ribbon, browser del programma, autocompletamento e verifica"
+    },
+    {
+      "image": "assets/projects/rreditor/variabili.png",
+      "caption": "Sezione variabili v^ con controllo dei nomi mancanti"
+    },
+    {
+      "image": "assets/projects/rreditor/simulatore.png",
+      "caption": "Simulazione: codice, vista 3D del robot e tastierino affiancati"
+    },
+    {
+      "image": "assets/projects/rreditor/tastierino.png",
+      "caption": "Tastierino RRR simulato"
+    }
+  ],
+  "page_url": "progetti/rreditor.html",
+  "url": "progetti/rreditor.html",
+  "project_url": ""
+}
+</script>
+
+<main class="container project-page">
+  <nav class="project-nav" aria-label="Navigazione">
+    <a class="brand-link" href="../index.html">
+      <img src="../logo_mannino_maker.png" alt="Logo Mannino Maker">
+      <span>
+        <strong>Mannino Maker</strong>
+        <small>Torna al portfolio</small>
+      </span>
+    </a>
+    <a class="button" href="../index.html#progetti">← Tutti i progetti</a>
+  </nav>
+
+  <header class="project-detail-hero">
+    <div class="project-detail-copy">
+      <div id="projectEyebrow" class="eyebrow"></div>
+      <h1 id="projectTitle"></h1>
+      <p id="projectDescription"></p>
+      <div id="projectTechnologies" class="chips project-hero-chips"></div>
+    </div>
+    <div id="projectVisual" class="project-detail-visual"></div>
+  </header>
+
+  <section class="project-meta-grid">
+    <article><small>Categoria</small><strong id="projectCategory">—</strong></article>
+    <article><small>Stato</small><strong id="projectStatus">—</strong></article>
+    <article><small>Livello</small><strong id="projectLevel">—</strong></article>
+    <article><small>Aggiornato</small><strong id="projectDate">—</strong></article>
+  </section>
+
+  <div class="project-detail-grid">
+    <article class="project-content prose">
+      <h2>Panoramica</h2>
+      <p>
+        RReditor è l’ambiente di sviluppo per i programmi dei robot RRRobotica
+        scritti in linguaggio RD4. Permette di aprire, scrivere e controllare i
+        file <code>.rds</code> su PC con un’interfaccia moderna, ispirata a
+        RobotStudio, invece di lavorare con un semplice editor di testo.
+      </p>
+      <p>
+        Nasce come evoluzione del vecchio editor Qt: mantiene tutte le sue
+        funzioni, autocompletamento compreso, e aggiunge la verifica del codice,
+        il tastierino su schermo e un simulatore del robot.
+      </p>
+
+      <h2>Problema risolto</h2>
+      <p>
+        Un programma RD4 contiene più task in parallelo, procedure, etichette,
+        variabili e sezioni dati (<code>r^</code>, <code>p^</code>,
+        <code>m^</code>, <code>v^</code>, <code>q^</code>). Un salto verso
+        un’etichetta inesistente, una procedura mancante o una variabile senza
+        nome si scoprono di solito solo sul robot, fermando l’isola.
+      </p>
+      <p>
+        RReditor mostra la struttura del programma e segnala questi problemi
+        mentre si scrive, così il file arriva al robot già controllato.
+      </p>
+
+      <h2>Editor in stile RobotStudio</h2>
+      <p>
+        I comandi sono raccolti in un ribbon a dimensione fissa diviso per
+        gruppi: file, inserimento di task, procedure e posizioni, controllo,
+        simulatore e comunicazione con il robot. A sinistra il browser del
+        programma elenca task, sezioni dati, procedure e posizioni con nome;
+        un clic porta direttamente al punto del codice.
+      </p>
+
+      <h2>Autocompletamento</h2>
+      <p>
+        Durante la scrittura l’editor propone le istruzioni RD4
+        (<code>VaiAPosJoint</code>, <code>OffsetCJ</code>, <code>AttesaCond</code>,
+        <code>Def.Proc</code>…), le procedure definite nel task e le posizioni
+        con nome già presenti nella sezione <code>q^</code>. La sintassi è
+        evidenziata per distinguere istruzioni, variabili, stringhe, numeri e
+        commenti.
+      </p>
+
+      <h2>Verifica del programma</h2>
+      <p>
+        Con il pulsante <strong>Verifica</strong> RReditor controlla
+        <code>Start</code>/<code>End</code> di ogni task, etichette e salti,
+        procedure chiamate e definite, posizioni con nome e lunghezza dei
+        messaggi. Il risultato compare nel pannello di output con il riferimento
+        alla riga da correggere.
+      </p>
+
+      <h2>Variabili e sezioni dati</h2>
+      <p>
+        La sezione <code>v^</code> viene mostrata come una tabella con numero,
+        nome e comportamento HMI. Le variabili usate nel codice vengono
+        confrontate con quelle dichiarate: se una variabile manca o ha il nome
+        vuoto, l’editor lo segnala con un avviso.
+      </p>
+
+      <h2>Tastierino e simulatore</h2>
+      <p>
+        Il simulatore integrato esegue il software rd4 con un
+        <code>config.ini</code> di simulazione. Accanto al codice compaiono il
+        tastierino RRR, con display, tasti F, JOG assi e START/STOP, e una vista
+        3D del robot che segue le posizioni calcolate dal software. Così si può
+        provare un programma, rispondere ai messaggi e controllare i movimenti
+        prima di caricarlo sul robot.
+      </p>
+      <p>
+        Il simulatore è pensato per essere distribuito ai colleghi tramite un
+        container Docker già pronto.
+      </p>
+
+      <h2>Flusso di utilizzo</h2>
+      <ol>
+        <li>Si apre il file <code>.rds</code> con un doppio clic da Esplora risorse.</li>
+        <li>Si modifica il programma con l’aiuto dell’autocompletamento.</li>
+        <li>Si avvia la verifica e si correggono gli avvisi.</li>
+        <li>Si prova il programma nel simulatore con tastierino e vista 3D.</li>
+        <li>Si salva il file e lo si carica sul robot.</li>
+      </ol>
+
+      <h2>Aggiornamenti</h2>
+      <p>
+        RReditor controlla all’avvio se è disponibile una nuova versione e
+        scarica l’installer da questo sito. La prima versione pubblicata è la
+        <strong>1.0.0.0</strong>.
+      </p>
+
+      <h2>Destinatari</h2>
+      <p>
+        RReditor è pensato per programmatori, tecnici e manutentori che lavorano
+        sui robot RRRobotica e vogliono scrivere e provare i programmi RD4 dal
+        proprio PC.
+      </p>
+    </article>
+
+    <aside class="project-sidebar">
+      <section id="featuresPanel" class="detail-panel">
+        <h2>Funzioni principali</h2>
+        <ul id="projectFeatures"></ul>
+      </section>
+
+      <section id="filesPanel" class="detail-panel">
+        <h2>File e formati</h2>
+        <div id="projectFiles" class="modal-tags"></div>
+      </section>
+
+      <section id="linksPanel" class="detail-panel project-links">
+        <h2>Download</h2>
+        <div id="projectLinks"></div>
+      </section>
+    </aside>
+  </div>
+
+  <section id="gallerySection" class="project-gallery-section hidden">
+    <div class="section-title">
+      <div>
+        <h2>Galleria</h2>
+        <p>Schermate e immagini del progetto.</p>
+      </div>
+    </div>
+    <div id="projectGallery" class="project-gallery"></div>
+  </section>
+
+  <section class="contact project-contact">
+    <div>
+      <div class="eyebrow">Informazioni sul progetto</div>
+      <h2>Contattami</h2>
+      <p>
+        Scrivimi per informazioni, segnalazioni o proposte relative a RReditor.
+      </p>
+    </div>
+    <div class="contact-actions">
+      <a id="projectMail" class="button primary">Invia un’email ✉</a>
+      <a class="button" href="../index.html">Torna al portfolio</a>
+    </div>
+  </section>
+
+  <footer class="footer">Mannino Maker · Portfolio personale</footer>
+</main>
+
+<script src="../project.js"></script>
+</body>
+</html>
