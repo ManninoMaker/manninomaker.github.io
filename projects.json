@@ -304,7 +304,7 @@
     "links": [
     {
       "label": "Scarica installer Windows v1.0.0.0",
-      "url": "https://github.com/ManninoMaker/imagecraft/releases/download/app/RReditor_Setup_1.0.0.0.zip",
+      "url": "https://github.com/ManninoMaker/rreditor/releases/download/app/RReditor_Setup_1.0.0.0.zip",
       "style": "primary"
     }],
     "featured": true,
