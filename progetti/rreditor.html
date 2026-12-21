@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061009">
   <title>RReditor — Mannino Maker</title>
-  <meta name="description" content="Editor per i programmi RD4 dei robot RRRobotica, con autocompletamento, verifica del codice, tastierino e simulatore 3D integrati.">
+  <meta name="description" content="Editor per i programmi RD4 dei robot RRRobotica, con autocompletamento, verifica del codice, riordino di procedure ed etichette e aggiornamenti automatici.">
   <link rel="icon" href="../logo_mannino_maker.png">
   <link rel="stylesheet" href="../styles.css">
 </head>
@@ -20,8 +20,8 @@
   "slug": "rreditor",
   "title": "RReditor",
   "category": "App",
-  "short_description": "Editor per i programmi RD4 dei robot RRRobotica, con autocompletamento, verifica del codice, tastierino e simulatore 3D integrati.",
-  "description": "Ambiente di sviluppo in stile RobotStudio per scrivere, controllare e provare i programmi .rds: editor con evidenziazione e autocompletamento, gestione delle sezioni dati, tastierino RRR su schermo e simulazione del robot in 3D.",
+  "short_description": "Editor per i programmi RD4 dei robot RRRobotica, con autocompletamento, verifica del codice, riordino di procedure ed etichette e aggiornamenti automatici.",
+  "description": "Ambiente di sviluppo in stile RobotStudio per scrivere e controllare i programmi .rds: editor con evidenziazione e autocompletamento, browser del programma, verifica con errori e avvisi separati, sezioni dati e aggiornamenti in rete.",
   "icon": "RR",
   "status": "In sviluppo",
   "level": "Avanzato",
@@ -29,29 +29,28 @@
     "Flutter",
     "Dart",
     "RD4",
-    "Linux",
-    "Docker",
     "Windows"
   ],
   "files": [
     "Installer Windows",
     "File .rds",
-    "Aggiornamenti automatici",
-    "Container simulatore"
+    "Aggiornamenti automatici"
   ],
   "features": [
     "Editor per programmi .rds con evidenziazione della sintassi RD4",
-    "Autocompletamento di istruzioni, procedure e posizioni con nome",
-    "Interfaccia a ribbon in stile RobotStudio",
-    "Browser del programma: task, procedure, sezioni dati e posizioni",
+    "Autocompletamento di istruzioni, procedure e posizioni con nome (disattivabile)",
+    "Interfaccia a ribbon in stile RobotStudio, con tema scuro e chiaro",
+    "Browser del programma: task, procedure ed etichette con il contatore degli usi",
+    "Ricerca e ordinamento nel browser e nei pannelli di Output",
     "Gestione delle sezioni r^, p^, m^, v^ e q^",
-    "Controllo delle variabili v^ con avvisi sui nomi mancanti",
-    "Verifica di Start/End, etichette, salti e procedure",
+    "Verifica F7: Start/End, etichette, salti, procedure chiamate e loop senza pause",
+    "Controllo dei Salta che escono da una procedura",
+    "Controllo delle variabili v^ con avvisi sui nomi mancanti, con registri esclusi configurabili",
+    "Pannello Problemi con errori e avvisi separati",
+    "Riordino di procedure, etichette e Salta con un solo pulsante",
+    "Confronto con un altro file o con la versione salvata",
+    "Guida con ricerca nel manuale",
     "Apertura diretta dei file .rds da Esplora risorse",
-    "Tastierino RRR simulato con display, tasti F e JOG",
-    "Simulatore con software rd4 e config.ini di simulazione",
-    "Vista 3D del robot che segue le posizioni del programma",
-    "Simulatore distribuibile ai colleghi tramite Docker",
     "Aggiornamenti automatici tramite update.json"
   ],
   "links": [],
@@ -63,19 +62,19 @@
   "gallery": [
     {
       "image": "assets/projects/rreditor/editor.png",
-      "caption": "Editor con ribbon, browser del programma, autocompletamento e verifica"
+      "caption": "Editor con ribbon, browser del programma, autocompletamento e pannello Problemi"
     },
     {
       "image": "assets/projects/rreditor/variabili.png",
-      "caption": "Sezione variabili v^ con controllo dei nomi mancanti"
+      "caption": "Sezione v^ con i pallini verde/rosso e l'avviso sul nome mancante"
     },
     {
-      "image": "assets/projects/rreditor/simulatore.png",
-      "caption": "Simulazione: codice, vista 3D del robot e tastierino affiancati"
+      "image": "assets/projects/rreditor/problemi.png",
+      "caption": "Verifica F7: errori e avvisi separati, con il riferimento alla riga"
     },
     {
-      "image": "assets/projects/rreditor/tastierino.png",
-      "caption": "Tastierino RRR simulato"
+      "image": "assets/projects/rreditor/strumenti.png",
+      "caption": "Riordino di procedure ed etichette, impostazioni e aggiornamento automatico"
     }
   ],
   "page_url": "progetti/rreditor.html",
@@ -125,7 +124,7 @@
       <p>
         Nasce come evoluzione del vecchio editor Qt: mantiene tutte le sue
         funzioni, autocompletamento compreso, e aggiunge la verifica del codice,
-        il tastierino su schermo e un simulatore del robot.
+        il riordino di procedure ed etichette e gli aggiornamenti in rete.
       </p>
 
       <h2>Problema risolto</h2>
@@ -143,11 +142,12 @@
 
       <h2>Editor in stile RobotStudio</h2>
       <p>
-        I comandi sono raccolti in un ribbon a dimensione fissa diviso per
-        gruppi: file, inserimento di task, procedure e posizioni, controllo,
-        simulatore e comunicazione con il robot. A sinistra il browser del
-        programma elenca task, sezioni dati, procedure e posizioni con nome;
-        un clic porta direttamente al punto del codice.
+        I comandi sono raccolti in un ribbon con le schede Home, Programma e
+        Visualizza, diviso per gruppi: file, modifica, ricerca, task, controllo,
+        navigazione e confronto. A sinistra il browser del programma elenca
+        task, sezioni dati, procedure ed etichette, con il numero di volte in
+        cui ognuna è usata; un clic porta direttamente al punto del codice.
+        Browser e pannelli di Output hanno ricerca e ordinamento.
       </p>
 
       <h2>Autocompletamento</h2>
@@ -162,49 +162,49 @@
 
       <h2>Verifica del programma</h2>
       <p>
-        Con il pulsante <strong>Verifica</strong> RReditor controlla
+        Con il pulsante <strong>Verifica</strong> (F7) RReditor controlla
         <code>Start</code>/<code>End</code> di ogni task, etichette e salti,
-        procedure chiamate e definite, posizioni con nome e lunghezza dei
-        messaggi. Il risultato compare nel pannello di output con il riferimento
-        alla riga da correggere.
+        procedure chiamate e definite, loop senza pause (che porterebbero la CPU
+        del controllo al massimo) e <code>Salta</code> che escono da una
+        procedura. Errori e avvisi sono separati nel pannello Problemi, con il
+        riferimento alla riga da correggere.
       </p>
 
       <h2>Variabili e sezioni dati</h2>
       <p>
-        La sezione <code>v^</code> viene mostrata come una tabella con numero,
-        nome e comportamento HMI. Le variabili usate nel codice vengono
-        confrontate con quelle dichiarate: se una variabile manca o ha il nome
-        vuoto, l’editor lo segnala con un avviso.
+        La sezione <code>v^</code> si modifica come testo e, dopo la verifica,
+        ogni riga ha un pallino: verde se la variabile è libera, rosso se è usata
+        nel programma. Se una variabile usata nel codice manca o ha il nome
+        vuoto, l’editor lo segnala con un avviso. I registri di ingresso e uscita
+        (di default V 1–48 e V 101–164) si possono escludere dalle impostazioni,
+        dove si possono anche disattivare gli avvisi.
       </p>
 
-      <h2>Tastierino e simulatore</h2>
+      <h2>Riordino e strumenti</h2>
       <p>
-        Il simulatore integrato esegue il software rd4 con un
-        <code>config.ini</code> di simulazione. Accanto al codice compaiono il
-        tastierino RRR, con display, tasti F, JOG assi e START/STOP, e una vista
-        3D del robot che segue le posizioni calcolate dal software. Così si può
-        provare un programma, rispondere ai messaggi e controllare i movimenti
-        prima di caricarlo sul robot.
-      </p>
-      <p>
-        Il simulatore è pensato per essere distribuito ai colleghi tramite un
-        container Docker già pronto.
+        Il pulsante <strong>Riordina</strong> mette le procedure in ordine di
+        numero e rinumera le etichette di ogni procedura aggiornando
+        insieme i relativi <code>Salta</code>. Si può confrontare il programma
+        con un altro file o con la versione salvata, cercare nel manuale dalla
+        Guida e associare i file <code>.rds</code> a RReditor dalle impostazioni.
       </p>
 
       <h2>Flusso di utilizzo</h2>
       <ol>
         <li>Si apre il file <code>.rds</code> con un doppio clic da Esplora risorse.</li>
         <li>Si modifica il programma con l’aiuto dell’autocompletamento.</li>
-        <li>Si avvia la verifica e si correggono gli avvisi.</li>
-        <li>Si prova il programma nel simulatore con tastierino e vista 3D.</li>
+        <li>Si avvia la verifica e si correggono errori e avvisi.</li>
+        <li>Se serve, si riordinano procedure ed etichette.</li>
         <li>Si salva il file e lo si carica sul robot.</li>
       </ol>
 
       <h2>Aggiornamenti</h2>
       <p>
-        RReditor controlla all’avvio se è disponibile una nuova versione e
-        scarica l’installer da questo sito. La prima versione pubblicata è la
-        <strong>1.0.0.0</strong>.
+        RReditor controlla all’avvio se è disponibile una nuova versione e, se la
+        trova, propone di aggiornare, di rimandare o di non essere più avvisato;
+        l’installer viene scaricato da questo sito. Il pulsante
+        <strong>Aggiornamenti</strong> permette di cercarli a mano. La prima
+        versione pubblicata è la <strong>1.0.0.0</strong>.
       </p>
 
       <h2>Destinatari</h2>
